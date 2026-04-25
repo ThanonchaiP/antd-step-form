@@ -22,8 +22,6 @@ export const ModalForm = ({ open, data, onCancel }: ModalFormProps) => {
   };
 
   const handlePrev = () => {
-    const values = form.getFieldsValue();
-    setFormData((prev) => ({ ...prev, ...values }) as MockData);
     setCurrentStep((prev) => prev - 1);
   };
 
@@ -40,7 +38,7 @@ export const ModalForm = ({ open, data, onCancel }: ModalFormProps) => {
 
   const afterOpenChange = (open: boolean) => {
     if (!open) return;
-
+    setCurrentStep(0);
     if (data) {
       form.setFieldsValue(data);
       setFormData(data);
